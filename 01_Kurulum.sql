@@ -1,7 +1,3 @@
--- PriceRadar | İbrahim Uzunoğlu | MySQL 8.4
--- Tümü temsili veridir; gerçek mağaza fiyatı veya stok bilgisi değildir.
--- Yalnızca yeni PriceRadar_Teslim şemasını oluşturur. Eski PriceRadar'a dokunmaz.
--- Bir kez, yeni kurulum için çalıştırın.
 CREATE DATABASE IF NOT EXISTS PriceRadar_Teslim CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE PriceRadar_Teslim;
 
