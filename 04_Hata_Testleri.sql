@@ -1,27 +1,25 @@
--- Testler kasıtlı olarak HATA döndürür. Her birini AYRI SEÇİP çalıştırın!
--- Üretim verisi değişmemeli. Test kayıtlarının tamamı geçersizdir.
 USE PriceRadar_Teslim;
 
--- A: Negatif stok -> CHECK hatası (3819)
+-- A: Negatif stok -> CHECK hatası
 UPDATE MagazaUrunleri SET StokMiktari = -5 WHERE MagazaUrunID = 1;
 
--- B: Negatif fiyat -> CHECK hatası (3819)
+-- B: Negatif fiyat -> CHECK hatası
 INSERT INTO FiyatGecmisi (MagazaUrunID, Fiyat, Tarih)
 VALUES (1, -100, '2026-12-16 00:00:00');
 
--- C: Var olmayan ürün -> FOREIGN KEY hatası (1452)
+-- C: Var olmayan ürün -> FOREIGN KEY hatası
 INSERT INTO MagazaUrunleri (MagazaID, UrunID, StokMiktari)
 VALUES (1, 9999, 10);
 
--- D: Aynı mağaza-ürün yeniden ekleme -> UNIQUE hatası (1062)
+-- D: Aynı mağaza-ürün yeniden ekleme -> UNIQUE hatası
 INSERT INTO MagazaUrunleri (MagazaID, UrunID, StokMiktari)
 VALUES (1, 1, 10);
 
--- E: Ürün adı boş -> NOT NULL hatası (1048)
+-- E: Ürün adı boş -> NOT NULL hatası
 INSERT INTO Urunler (UrunAdi, Model, MarkaID, KategoriID)
 VALUES (NULL, 'Deneme', 1, 1);
 
--- F: Aynı tarihli fiyat kaydı -> UNIQUE hatası (1062)
+-- F: Aynı tarihli fiyat kaydı -> UNIQUE hatası
 INSERT INTO FiyatGecmisi (MagazaUrunID, Fiyat, Tarih)
 VALUES (1, 100000, '2026-12-01 00:00:00');
 
