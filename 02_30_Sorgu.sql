@@ -1,6 +1,3 @@
--- PriceRadar: 30 numaralı SQL örneği.
--- 01_Kurulum.sql önce bir kez çalıştırılmalı.
--- 1-8 yalnızca geçici amaçlı deneme tablosunu değiştirir; sırasıyla çalıştırın.
 USE PriceRadar_Teslim;
 
 -- 01. CREATE TABLE, PRIMARY KEY: güvenli deneme tablosu
